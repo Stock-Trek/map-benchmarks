@@ -21,28 +21,7 @@ This repository includes an agent workflow for AI-assisted changes. To trigger i
 
 You can optionally choose a configured model with `@model = "model-id"`; the default is `deepseek-flash`.
 
-### What the agent can do
-
-- Read and search the repository.
-- Edit code, tests, benchmarks, and documentation.
-- Run shell commands, including `cargo fmt`, `cargo clippy`, `cargo test`, and limited benchmark commands.
-- Create commits and push to the issue branch.
-- Open or update a pull request and reply on the issue.
-
-### What the agent cannot do
-
-- Merge pull requests or bypass human review.
-- Change repository settings, including the GitHub description, topics, branch protection, or secrets.
-- Access or reveal repository secrets. Do not print credentials or environment dumps.
-- Replace maintainer judgement on design decisions, benchmark methodology, or performance claims.
-- Complete requests that are underspecified, require private context, or require a human decision. In those cases it should ask for information or explain that a human is needed.
-- Guarantee that benchmark numbers are stable. Performance results must come from actual benchmark output, never from invention.
-
-AI-generated contributions are welcome on the same terms as human contributions: they must be focused, tested, formatted, and reviewed by a human before merging. For the internals of the GitHub workflow, see [AGENTS.md](./AGENTS.md).
-
-### Reporting problems with the agent
-
-If the agent misunderstands a request, makes an incorrect change, or fails to respond, add a comment mentioning `@agent` with the correction. If the workflow itself fails, the failure comment includes a link to the run logs for maintainers to inspect.
+AI-generated contributions are welcome on the same terms as human contributions: they must be focused, tested, formatted, and reviewed by a human before merging. The agent cannot merge pull requests or change repository settings. For the full workflow internals, what the agent can and cannot do, and how to report problems with the agent, see [AGENTS.md](./AGENTS.md).
 
 ## Quality bar for all contributions
 
