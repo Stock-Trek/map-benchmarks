@@ -4,7 +4,6 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-chrono = "0.4"
 criterion = { version = "0.8.2", features = ["async_futures", "html_reports"] }
 rand = "0.10.2"
 uuid = { version = "1.24.0", features = ["v4"] }
@@ -31,6 +30,9 @@ rpds = "1"
 scc = "3"
 starshard = "2"
 txmap = "3"
+
+[dev-dependencies]
+chrono = "0.4"
 
 [[bench]]
 name = "clear_and_reuse"
