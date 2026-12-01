@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file describes the `@agent` GitHub workflow, what the agent can and cannot do, and the constraints it follows. It is intended for AI coding agents working in this repository. Human-facing contribution guidance, including the quality bar and development commands, lives in [CONTRIBUTING.md](./CONTRIBUTING.md).
+This file is the reference for the `@agent` GitHub workflow and for AI coding agents working in this repository. It covers how the workflow is triggered, what the agent may and may not do, model selection, and branch and pull-request behaviour. Human-facing contribution guidance and the shared quality bar live in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## How the agent is triggered
 
@@ -37,7 +37,7 @@ The workflow strips `@agent` and `@model = "..."` tags before passing the issue 
 - Complete requests that are underspecified, require private context, or require a human decision. In those cases it should ask for information or explain that a human is needed.
 - Guarantee that benchmark numbers are stable. Performance results must come from actual benchmark output, never from invention.
 
-The agent must follow the contribution quality bar in [CONTRIBUTING.md](./CONTRIBUTING.md). AI-generated contributions are welcome on the same terms as human contributions: they must be focused, tested, formatted, and reviewed by a human before merging.
+The agent must follow the contribution quality bar in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Model selection
 
@@ -49,9 +49,13 @@ The default model is `deepseek-flash`. To request a different configured model, 
 
 The workflow resolves the model by full ID, short key, or a unique suffix of its ID. Unrecognised names fall back to the default.
 
-## Branch and PR behaviour
+## Branch and pull request behaviour
 
 - The issue branch is derived from the issue number and is reused on later runs.
 - Commits made by the agent are force-pushed to that issue branch using `--force-with-lease`.
 - An existing open PR for the branch is reused; otherwise a new PR is created.
 - The PR closes the issue (or references it when the trigger came from a pull request).
+
+## Reporting problems with the agent
+
+If the agent misunderstands a request, makes an incorrect change, or fails to respond, add a comment mentioning `@agent` with the correction. If the workflow itself fails, the failure comment includes a link to the run logs for maintainers to inspect.

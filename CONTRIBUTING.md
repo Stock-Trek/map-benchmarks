@@ -10,18 +10,9 @@ Contributions are welcome from humans and from AI-assisted workflows alike. This
 - Improve the documentation, including the README and this guide.
 - Review pull requests, especially changes to benchmark methodology or performance claims.
 
-## Contributing with AI
+## AI-assisted contributions
 
-This repository includes an agent workflow for AI-assisted changes. To trigger it, add `@agent` to an issue title or body, or to an issue comment. The agent will:
-
-1. Classify the request and ask for more information if it is underspecified.
-2. Work on an issue-specific branch and make the requested code or documentation changes.
-3. Run the formatter and linter, push the branch, and open or update a pull request.
-4. Reply on the issue with a link to the changes and the pull request.
-
-You can optionally choose a configured model with `@model = "model-id"`; the default is `deepseek-flash`.
-
-AI-generated contributions are welcome on the same terms as human contributions: they must be focused, tested, formatted, and reviewed by a human before merging. The agent cannot merge pull requests or change repository settings. For the full workflow internals, what the agent can and cannot do, and how to report problems with the agent, see [AGENTS.md](./AGENTS.md).
+AI-assisted contributions are welcome. Add `@agent` to an issue title or body, or to an issue comment, to ask the repository agent to work on it. The agent opens or updates a pull request for human review. For how the workflow works, its limits, and model selection, see [AGENTS.md](./AGENTS.md).
 
 ## Quality bar for all contributions
 
