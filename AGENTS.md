@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file explains how the repository's GitHub agent works, what it can and cannot do, and the quality bar for AI-assisted contributions.
+This file gives AI coding agents the repository context and the operational details of the `@agent` GitHub workflow. Contributor-facing guidance, including the quality bar, development commands, and what the agent can and cannot do, lives in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Project at a glance
 
@@ -49,42 +49,9 @@ The workflow resolves the model by full ID, short key, or a unique suffix of its
 - An existing open PR for the branch is reused; otherwise a new PR is created.
 - The PR closes the issue (or references it when the trigger came from a pull request).
 
-## What the agent can do
+## Agent constraints
 
-- Read and search the repository.
-- Edit code, tests, benchmarks, and documentation.
-- Run shell commands, including `cargo fmt`, `cargo clippy`, `cargo test`, and limited benchmark commands.
-- Create commits and push to the issue branch.
-- Open or update a pull request and reply on the issue.
-
-## What the agent cannot do
-
-- Merge pull requests or bypass human review.
-- Change repository settings, including the GitHub description, topics, branch protection, or secrets.
-- Access or reveal repository secrets. Do not print credentials or environment dumps.
-- Replace maintainer judgement on design decisions, benchmark methodology, or performance claims.
-- Complete requests that are underspecified, require private context, or require a human decision. In those cases it should ask for information or explain that a human is needed.
-- Guarantee that benchmark numbers are stable. Performance results must come from actual benchmark output, never from invention.
-
-## Quality bar for AI-assisted changes
-
-All contributions, whether written by a human or an agent, should meet the same bar:
-
-- Keep the change focused on the issue.
-- Run `cargo fmt` and `cargo clippy --all-targets`; fix warnings rather than suppressing them without justification.
-- Run `cargo test` for code changes. For benchmark-only changes, at least ensure the benchmark target compiles with `cargo bench --no-run`.
-- Add or update tests when behaviour changes.
-- Do not hand-edit generated report files. `BENCHMARK_REPORT.md` and `EXECUTIVE_SUMMARY.md` are produced by `.github/workflows/static.yml` using `docs/context.md`, `docs/rules.md`, and `docs/required-outcomes.md`.
-- Never invent or approximate benchmark numbers. If results are needed, run the benchmark or leave the generated report to the scheduled workflow.
-- Explain trade-offs and limitations in the PR summary.
-- Make sure a human reviews the final diff before merging.
-
-## Working on benchmarks
-
-- The benchmark suite uses `black_box` to reduce overly aggressive compiler optimisations. Preserve that behaviour.
-- Keep comparisons fair: respect the `out-of-the-box`, `same-hasher`, and `both` groups described in the README.
-- If a map wrapper changes, check the corresponding entry in `src/maps/` and the shared wrapper assumptions in `src/`.
-- Benchmark runs can take a long time. Prefer `cargo bench --no-run` while iterating, and leave full runs to a dedicated environment or the scheduled workflow.
+The agent must follow the contribution quality bar in [CONTRIBUTING.md](./CONTRIBUTING.md). In particular it must not merge pull requests, change repository settings, reveal secrets, replace maintainer judgement on design decisions or benchmark methodology, or invent benchmark numbers. When a request is underspecified or needs a human decision, it should ask for information rather than guessing.
 
 ## Repository discoverability
 
@@ -97,7 +64,3 @@ Suggested GitHub topics:
 `rust`, `benchmarks`, `hashmap`, `performance`, `criterion`, `concurrent-map`, `ai-agent`, `agentic`, `github-actions`
 
 These are GitHub repository settings rather than files in the repository, so a maintainer must apply them in the repository settings.
-
-## Reporting problems with the agent
-
-If the agent misunderstands a request, makes an incorrect change, or fails to respond, add a comment mentioning `@agent` with the correction. If the workflow itself fails, the failure comment includes a link to the run logs for maintainers to inspect.
